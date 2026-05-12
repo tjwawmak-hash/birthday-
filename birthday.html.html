@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>عيد ميلاد سعيد - شريك الحياة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f5efe8 0%, #e8dcca 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* زينة خفيفة جدًا (دوائر ذهبية) */
+        .bg-decor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-decor span {
+            position: absolute;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            animation: floatSlow 15s infinite;
+        }
+        @keyframes floatSlow {
+            0% { transform: translateY(0) scale(1); opacity: 0.2; }
+            50% { transform: translateY(-40px) scale(1.1); opacity: 0.4; }
+            100% { transform: translateY(0) scale(1); opacity: 0.2; }
+        }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 580px;
+            width: 100%;
+            background: rgba(255, 253, 245, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 30px 40px -20px rgba(0,0,0,0.25), 0 0 0 1px #f0e2c5, 0 0 0 6px #fff9ef;
+            padding: 40px 30px 50px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .gold-icon {
+            font-size: 58px;
+            margin-bottom: 12px;
+            display: inline-block;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        h1 {
+            font-size: 34px;
+            font-weight: 800;
+            color: #aa7c3c;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .sub {
+            color: #856f47;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            border-top: 1px solid #eeddbb;
+            border-bottom: 1px solid #eeddbb;
+            display: inline-block;
+            padding: 6px 20px;
+        }
+
+        .question-box {
+            background: #fffcf4;
+            padding: 24px 16px;
+            border-radius: 60px;
+            margin: 20px 0 28px;
+            border: 1px solid #e9dcbf;
+            box-shadow: inset 0 0 0 2px #fff, 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        .question-text {
+            font-size: 26px;
+            font-weight: 700;
+            color: #7a5a3a;
+            line-height: 1.4;
+        }
+
+        .question-text small {
+            display: block;
+            font-size: 16px;
+            font-weight: 400;
+            color: #b48a4c;
+            margin-top: 12px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 10px 0 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            padding: 10px 32px;
+            border: none;
+            border-radius: 48px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.08);
+        }
+        .btn-yes {
+            background: #c2a15b;
+            color: #fff;
+            box-shadow: 0 5px 0 #7a5a3a;
+        }
+        .btn-yes:hover {
+            background: #b08a44;
+            transform: scale(1.02);
+        }
+        .btn-no {
+            background: #d7cdb5;
+            color: #6f5836;
+            box-shadow: 0 5px 0 #ae9a75;
+            position: relative;
+        }
+
+        .result-section {
+            margin-top: 25px;
+            animation: fadeRise 0.7s ease;
+        }
+        .hidden {
+            display: none;
+        }
+
+        .birthday-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #e9c785;
+            margin: 10px auto;
+            display: block;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+        }
+
+        .wish-message {
+            font-size: 26px;
+            font-weight: 800;
+            color: #aa7c3c;
+            background: #fffcf0;
+            padding: 20px;
+            border-radius: 50px;
+            margin-top: 20px;
+            border-right: 8px solid #e9c785;
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #b28b5b;
+        }
+
+        @keyframes fadeRise {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 520px) {
+            .card { padding: 30px 20px; }
+            .question-text { font-size: 22px; }
+            .btn { font-size: 20px; padding: 8px 24px; }
+            .wish-message { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-decor" id="bgDecor"></div>
+
+<div class="card">
+    <div id="questionArea">
+        <div class="gold-icon">🎂✨</div>
+        <h1>عيد ميلاد سعيد</h1>
+        <div class="sub">لأجمل شخص في حياتي</div>
+        <div class="question-box">
+            <div class="question-text">
+                هل توافق على أن تكون شريك حياتي<br>
+                في كل أعياد ميلادك القادمة؟
+                <small>✨ كل سنة وأنت طيب بحب ✨</small>
+            </div>
+        </div>
+        <div class="buttons">
+            <button id="yesBtn" class="btn btn-yes">💛 نعم</button>
+            <button id="noBtn" class="btn btn-no">🌙 لا</button>
+        </div>
+        <div class="footer-note">( زر "لا" يهرب ... لكن في النهاية ستختار الأجمل )</div>
+    </div>
+
+    <!-- نتيجة الضغط على نعم: صورة الزوجين -->
+    <div id="yesResult" class="result-section hidden">
+        <img id="couplePhoto" class="birthday-img" src="https://i.postimg.cc/3wBw91zB/da8fe000ec05def8401da031c7930f8e.jpg" alt="صورة عيد ميلاد">
+        <div class="wish-message">
+            🥂 كل عام وأنت شريك عمري ونبض قلبي 🥂<br>
+            عيد ميلاد سعيد .. أدامك الله لي يا أروع رفيق
+        </div>
+        <div class="footer-note">❤️ سنة جديدة مليئة بالحب والسعادة ❤️</div>
+    </div>
+
+    <!-- نتيجة الضغط على لا (بعد محاولات) : صورة القط الغاضب -->
+    <div id="noResult" class="result-section hidden">
+        <img id="angryCat" class="birthday-img" src="https://i.postimg.cc/FsLswN2r/a4e74757a697068d223f17f4248ef3aa.jpg" alt="قطة غاضبة">
+        <div class="wish-message">
+            😾 حسنًا .. أنت تمزح معي! 😾<br>
+            لكني أعلم أن قلبك أكبر من زر "لا" 🥺
+        </div>
+        <div class="footer-note">اضغط "نعم" الحقيقي موجود بالقلب ❤️</div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const questionDiv = document.getElementById('questionArea');
+        const yesResultDiv = document.getElementById('yesResult');
+        const noResultDiv = document.getElementById('noResult');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        let escapeCount = 0;
+        const maxEscapes = 4;   // بعد 4 محاولات تظهر نتيجة "لا" (القط)
+
+        function moveNo() {
+            const maxOffsetX = 130;
+            const maxOffsetY = 80;
+            const x = (Math.random() * maxOffsetX * 2) - maxOffsetX;
+            const y = (Math.random() * maxOffsetY * 2) - maxOffsetY;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function resetNoPosition() {
+            noBtn.style.transform = 'translate(0px, 0px)';
+        }
+
+        function showYesResult() {
+            questionDiv.classList.add('hidden');
+            yesResultDiv.classList.remove('hidden');
+            createSparkles();
+        }
+
+        function showNoResult() {
+            questionDiv.classList.add('hidden');
+            noResultDiv.classList.remove('hidden');
+            createSparkles();
+        }
+
+        function createSparkles() {
+            const container = document.getElementById('bgDecor');
+            for(let i=0; i<24; i++) {
+                let sp = document.createElement('span');
+                let size = Math.random() * 35 + 15;
+                sp.style.width = size + 'px';
+                sp.style.height = size + 'px';
+                sp.style.left = Math.random() * 100 + '%';
+                sp.style.top = Math.random() * 100 + '%';
+                sp.style.background = 'rgba(212, 175, 55, 0.2)';
+                sp.style.position = 'absolute';
+                sp.style.borderRadius = '50%';
+                sp.style.animation = `floatSlow ${Math.random() * 8 + 6}s infinite`;
+                container.appendChild(sp);
+                setTimeout(() => sp.remove(), 7000);
+            }
+        }
+
+        // نعم: تظهر صورة الزوجين
+        yesBtn.addEventListener('click', showYesResult);
+
+        // لا: يهرب وبعد المحاولات تظهر صورة القط
+        noBtn.addEventListener('mouseenter', function() {
+            if (escapeCount >= maxEscapes) {
+                showNoResult();
+                return;
+            }
+            moveNo();
+            escapeCount++;
+            if (escapeCount === maxEscapes-1) {
+                noBtn.innerHTML = '😌 تمام';
+            }
+        });
+
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            if (escapeCount >= maxEscapes) {
+                showNoResult();
+                return;
+            }
+            moveNo();
+            escapeCount++;
+            if (escapeCount === maxEscapes-1) {
+                noBtn.innerHTML = '🤍 قبلتك';
+            }
+        });
+
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (escapeCount >= maxEscapes) {
+                showNoResult();
+            }
+        });
+
+        resetNoPosition();
+    })();
+</script>
+</body>
+</html>
